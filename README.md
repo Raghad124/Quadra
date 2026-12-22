@@ -22,7 +22,7 @@ Quadra is a group order management system that helps students organize group ord
 
 ## Team
 
-- Raghad Almutairi — Product Owner
+- [Raghad Almutairi] — Product Owner
 
 - [Rana Al-Humaidhi] — Software Developer
 
