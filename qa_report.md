@@ -17,3 +17,18 @@ The developer fixed only that line in commit `39d3d0f`. I documented the failing
 ## Additional invalid-input test
 
 On the original main branch (file commit `ab315b0`), the normal 99 and 100 SAR cases passed. `order_status(float("nan"))` returns `ready`, but it should return `on_hold` because NaN is not a valid total. The comparison on line 18 is false for NaN. This is a separate extra case, reported in issue #4, and remains open.
+
+
+## Manual limit checks (issue #8)
+
+I traced `can_create(people, total_sar)` in `rules.py` at commit `69236f3` to follow up on my review suggestion in PR #1.
+
+| People | Total (SAR) | Expected | Actual (manual trace) | Result |
+| --- | --- | --- | --- | --- |
+| 1 | 100 | False | False | Pass |
+| 2 | 100 | True | True | Pass |
+| 6 | 100 | True | True | Pass |
+| 7 | 100 | False | False | Pass |
+| 2 | 99 | False | False | Pass |
+
+The checks pass because `can_create` rejects groups below 2 or above 6 and requires a total of at least 100 SAR. These are manual checks, not automated test results. The extra invalid-total issue #4 is still open.
