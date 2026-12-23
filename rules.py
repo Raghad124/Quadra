@@ -15,6 +15,6 @@ def order_status(total_sar):
     """Return 'ready' if total_sar is at least 100 SAR, otherwise 'on_hold'."""
     if not isinstance(total_sar, (int, float)) or isinstance(total_sar, bool):
         return "on_hold"
-    if total_sar <= 100:
+    if total_sar < 100:
         return "on_hold"
     return "ready"
