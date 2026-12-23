@@ -1,22 +1,19 @@
 # QA Test Report
 
-Checked `order_status()` in `rules.py` on the main branch (file commit `ab315b0`).
+## Scenario B - special rule
 
-| Test input | Expected | Actual | Result |
-| --- | --- | --- | --- |
-| 99 SAR | `on_hold` | `on_hold` | Pass |
-| 100 SAR | `ready` | `ready` | Pass |
-| `float("nan")` | `on_hold` | `ready` | Fail |
+The total must be at least 100 SAR for an order to be ready. I checked the boundary cases by tracing `order_status()` in `rules.py`. The boundary bug was reproduced in commit `cc2b6a6` on PR #7, not on the original main branch.
 
-## Bug found
+| Test input | Expected | Before fix | After fix | Result |
+| --- | --- | --- | --- | --- |
+| 99 SAR | `on_hold` | `on_hold` | `on_hold` | Pass |
+| 100 SAR | `ready` | `on_hold` | `ready` | Pass |
+| 101 SAR | `ready` | `ready` | `ready` | Pass |
 
-The last case is an extra invalid-input test. NaN passes the number type check, but the condition on line 18 (`if total_sar < 100:`) is false. The function returns `ready` even though the order total is invalid.
+**Wrong line:** `rules.py`, line 18: `if total_sar <= 100:`. The condition incorrectly includes 100. The fix changes it to `if total_sar < 100:`.
 
-To reproduce:
+The developer fixed only that line in commit `39d3d0f`. I documented the failing case on issue #5 and approved PR #7 after checking the corrected logic.
 
-```python
-from rules import order_status
-print(order_status(float("nan")))
-```
+## Additional invalid-input test
 
-Reported in issue #4. The developer can fix the condition, and the QA team can retest both the failing case and the 99/100 SAR boundary cases.
+On the original main branch (file commit `ab315b0`), the normal 99 and 100 SAR cases passed. `order_status(float("nan"))` returns `ready`, but it should return `on_hold` because NaN is not a valid total. The comparison on line 18 is false for NaN. This is a separate extra case, reported in issue #4, and remains open.
