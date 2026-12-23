@@ -5,7 +5,10 @@ LIMIT_CASES = [
     ((7, 100), False),  # TC2
 ]
 
-SPECIAL_CASES = []
+SPECIAL_CASES = [
+    ((99,), "on_hold"), # TC3
+    ((100,), "ready"),  # TC4
+]
 
 
 def run_tests():
